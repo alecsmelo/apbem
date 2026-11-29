@@ -37,6 +37,7 @@
               <li><a href="index.php?eventos">Eventos</a></li>
               <li><a href="calendario.php">Calendário</a></li>
               <li><a href="index.php?contato">Contato</a></li>
+              <li><a href="transparencia.php">Transparência</a></li>
               <li><a href="login.php">Entrar</a></li>
             </ul>
           </nav>

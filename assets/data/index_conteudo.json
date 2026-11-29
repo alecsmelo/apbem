@@ -1,0 +1,30 @@
+{
+    "hero_eyebrow": "Associação Paraibana de Esclerose Múltipla",
+    "hero_titulo": "Juntos somos\r\nmais Fortes",
+    "hero_texto": "Superando os desafios da Esclerose Múltipla com união e transparência. Trabalhamos todos os dias para romper barreiras no diagnóstico, no acesso a tratamentos e na inclusão social em toda a Paraíba.",
+    "hero_btn_laranja": "Saiba como Ajudar",
+    "hero_btn_azul": "Conheça a Apbem",
+    "social_numero": "100+",
+    "social_texto": "Pessoas envolvidas",
+    "hero_foto": "assets/img/foto_hero.png",
+    "hero_foto_alt": "Integrantes da Apbem vestindo camisa Abrace a causa da Esclerose Múltipla",
+    "evento_foto": "assets/img/caravana-em.png",
+    "evento_foto_alt": "Participação na Caravana E.M.",
+    "evento_titulo": "Impacto na vida dos Paraibanos com Esclerose Múltipla",
+    "evento_subtitulo": "Participação na Caravana E.M., realizada pelo CREM",
+    "sobre_itens": [
+        {
+            "eyebrow": "Sobre a Apbem",
+            "titulo": "Conviver com a Esclerose Múltipla traz desafios diários, mas você não precisa enfrentá-los sozinho.",
+            "texto": "Na APBEM, transformamos informação, apoio mútuo e defesa de direitos em qualidade de vida para pacientes e familiares na Paraíba.",
+            "foto": "assets/img/sobre-20261129-185708-90e854.jpg",
+            "foto_alt": "Entrega de Carteirinhas",
+            "btn_laranja": "Nossa Atuação",
+            "btn_laranja_url": "#nossa-atuacao",
+            "btn_azul": "Transparência",
+            "btn_azul_url": "#transparencia"
+        }
+    ],
+    "atualizado_em": "2026-11-29 18:57:08",
+    "atualizado_por": "admin"
+}

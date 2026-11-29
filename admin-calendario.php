@@ -13,7 +13,7 @@ include 'assets/php/topo.php';
   <main class="admin-page">
     <div class="container">
 
-      <div class="admin-header-bar">
+<div class="admin-header-bar">
         <div>
           <span class="hero-eyebrow">Área Administrativa</span>
           <h1 class="admin-page-title">Gerenciador do Calendário de Medicações</h1>
@@ -22,8 +22,12 @@ include 'assets/php/topo.php';
           </p>
         </div>
 
-        <a href="calendario.php" class="pill-btn pill-azul">Visualizar Calendário</a>
+        <div style="display:flex; gap:10px; align-items:center; flex-shrink:0;">
+          <a href="painel.php" class="btn-admin-novo" style="text-decoration:none;">&larr; Voltar ao Painel</a>
+          <a href="calendario.php" class="pill-btn pill-azul">Visualizar Calendário</a>
+        </div>
       </div>
+      
 
       <!-- PAINEL DE CONFIGURAÇÕES GERAIS -->
       <section class="admin-card" aria-label="Configurações gerais do mês">

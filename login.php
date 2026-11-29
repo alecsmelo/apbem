@@ -2,9 +2,9 @@
 session_start();
 require_once 'assets/php/conexao.php';
 
-// Redireciona ANTES de incluir o topo.php (evita erro de "headers already sent")
+// Redireciona para o novo menu administrativo se já estiver logado
 if (!empty($_SESSION['admin_autenticado']) && $_SESSION['admin_autenticado'] === true) {
-    header('Location: admin-calendario.php');
+    header('Location: painel.php');
     exit;
 }
 
@@ -25,35 +25,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['admin_id']          = $admin['id'];
             $_SESSION['admin_user']        = $admin['usuario'];
 
-            header('Location: admin-calendario.php');
+            header('Location: painel.php');
             exit;
         }
     }
 
     sleep(1);
     $erro = 'Usuário ou senha inválidos.';
-
 }
 
-// Carrega o cabeçalho padrão do site
-
+include 'assets/php/topo.php';
 ?>
-<html lang="pt-BR">
-<head>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<style>
-    body {
-        font-family: "Roboto", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 400;
-        font-style: normal;
-        font-variation-settings:
-            "wdth" 100;
-    }
 
-    /* Estilos isolados apenas para a área de login, sem afetar body, topo ou footer */
+<style>
     .login-section {
         display: flex;
         justify-content: center;
@@ -163,3 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </main>
 
+<?php
+include 'assets/php/modal.php';
+include 'assets/php/footer.php';
+?>

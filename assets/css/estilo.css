@@ -64,7 +64,7 @@
     }
 
     .logo-img {
-      height: 60px;
+      height: 100px;
       width: auto;
     }
 
@@ -367,7 +367,9 @@
     }
 
     .footer-cnpj {
-      margin-top: 28px;
+      grid-column: 1 / 2;
+      align-self: end;
+      margin-top: 0;
       font-size: 0.85rem;
       font-weight: 600;
       line-height: 1.5;
@@ -405,7 +407,8 @@
       flex-wrap: wrap;
       gap: 16px;
       font-size: 0.85rem;
-      padding-top: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.75);
     }
 
     .footer-legal {
