@@ -10,6 +10,19 @@ deployment:
     - /bin/cp login.php $DEPLOYPATH
     - /bin/cp upload-banner.php $DEPLOYPATH
     - /bin/cp -R upload $DEPLOYPATH
+    - /bin/cp admin-email.php $DEPLOYPATH
+    - /bin/cp artigo.php $DEPLOYPATH
+    - /bin/cp artigos.php $DEPLOYPATH
+    - /bin/cp editor-artigo.php $DEPLOYPATH
+    - /bin/cp editor-evento.php $DEPLOYPATH
+    - /bin/cp editor-index.php $DEPLOYPATH
+    - /bin/cp editor-transparencia.php $DEPLOYPATH
+    - /bin/cp eventos.php $DEPLOYPATH
+    - /bin/cp paine.php $DEPLOYPATH
+    - /bin/cp politica-de-privacidade.php $DEPLOYPATH
+    - /bin/cp termos-de-uso.php $DEPLOYPATH
+    - /bin/cp transparencia.php $DEPLOYPATH
+
     
     
     
