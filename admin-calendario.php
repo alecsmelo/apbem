@@ -8,7 +8,7 @@ if (empty($_SESSION['admin_autenticado']) || $_SESSION['admin_autenticado'] !== 
 
 include 'assets/php/topo.php';
 ?>
-
+<script src="assets/js/exportajpg.js" defer></script>
   <!-- CONTEÚDO PRINCIPAL DO GERENCIADOR -->
   <main class="admin-page">
     <div class="container">
@@ -102,6 +102,9 @@ include 'assets/php/topo.php';
           <button type="button" id="btnPublicarCalendario" class="pill-btn pill-azul" onclick="salvarCalendario('publicar')">
             Publicar
           </button>
+          <button type="button" id="btnExportarJpg" class="btn-admin-novo" onclick="exportarCalendarioJpg()">
+            Baixar JPG
+          </button>
           <button type="button" class="btn-admin-sair" onclick="window.location.href='assets/php/logout.php'">
             Sair
           </button>
@@ -116,7 +119,7 @@ include 'assets/php/topo.php';
 
     </div>
   </main>
-
+  
   <?php
     include 'assets/php/modal.php';
     include 'assets/php/footer.php';

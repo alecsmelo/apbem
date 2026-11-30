@@ -64,6 +64,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="assets/js/funcoes.js" defer></script>
   <script src="assets/data/calendario.js?v=<?php echo time(); ?>"></script>
+  <script src="assets/js/exportajpg.js" defer></script>
 
   <?php if (basename($_SERVER['PHP_SELF']) === 'admin-calendario.php'): ?>
     <script src="assets/js/gerarcalendario.js?v=2" defer></script>
