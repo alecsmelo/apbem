@@ -21,6 +21,7 @@ include 'assets/php/topo.php';
   .rich-toolbar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
     padding: 8px 10px;
     background: #F1F5F9;
@@ -37,8 +38,18 @@ include 'assets/php/topo.php';
     font-weight: 700;
     color: #1E293B;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
   .rich-toolbar button:hover { background: #E2E8F0; }
+  .rich-toolbar button:disabled { opacity: 0.6; cursor: wait; }
+  .toolbar-divider {
+    width: 1px;
+    height: 22px;
+    background: #CBD5E1;
+    margin: 0 2px;
+  }
   .rich-editor {
     min-height: 240px;
     padding: 14px 16px;
@@ -55,6 +66,13 @@ include 'assets/php/topo.php';
   .rich-editor h3 { font-size: 1.25rem; color: #1E293B; margin: 14px 0 6px; }
   .rich-editor blockquote { border-left: 4px solid #EB8C28; padding-left: 14px; color: #475569; font-style: italic; margin: 10px 0; }
   .rich-editor ul, .rich-editor ol { padding-left: 24px; margin: 8px 0; }
+  .rich-editor img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 12px 0;
+    display: block;
+  }
   .artigos-lista { display: flex; flex-direction: column; gap: 14px; }
   .artigo-item-row {
     display: flex; justify-content: space-between; align-items: center;
@@ -148,7 +166,7 @@ include 'assets/php/topo.php';
 
         <div class="admin-row">
           <div class="admin-field">
-            <label for="capa_upload">Imagem de Capa (JPG, PNG ou WebP)</label>
+            <label for="capa_upload">Imagem de Capa (JPG, PNG ou WebP — máx. 5 MB)</label>
             <input type="file" id="capa_upload" name="capa_upload" accept="image/jpeg,image/png,image/webp" onchange="previewCapaArtigo(this)">
             <input type="hidden" id="capa_atual" name="capa_atual" value="assets/img/sobre-apbem.jpg">
             <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
@@ -166,15 +184,42 @@ include 'assets/php/topo.php';
         <div class="admin-field" style="margin-bottom:20px;">
           <label>Conteúdo do Artigo *</label>
           <div class="rich-toolbar">
-            <button type="button" onclick="formatarTexto('bold')"><strong>B</strong></button>
-            <button type="button" onclick="formatarTexto('italic')"><em>I</em></button>
-            <button type="button" onclick="formatarTexto('underline')"><u>U</u></button>
+            <button type="button" onclick="formatarTexto('bold')" title="Negrito"><strong>B</strong></button>
+            <button type="button" onclick="formatarTexto('italic')" title="Itálico"><em>I</em></button>
+            <button type="button" onclick="formatarTexto('underline')" title="Sublinhado"><u>U</u></button>
+            <span class="toolbar-divider"></span>
+
+            <button type="button" onclick="formatarTexto('justifyLeft')" title="Alinhar à Esquerda">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+              Esq.
+            </button>
+            <button type="button" onclick="formatarTexto('justifyCenter')" title="Centralizar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+              Centro
+            </button>
+            <button type="button" onclick="formatarTexto('justifyRight')" title="Alinhar à Direita">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+              Dir.
+            </button>
+            <button type="button" onclick="formatarTexto('justifyFull')" title="Justificar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              Justif.
+            </button>
+            <span class="toolbar-divider"></span>
+
             <button type="button" onclick="formatarBloco('H3')">Subtítulo</button>
             <button type="button" onclick="formatarBloco('P')">Parágrafo</button>
             <button type="button" onclick="formatarTexto('insertUnorderedList')">&bull; Lista</button>
             <button type="button" onclick="formatarBloco('BLOCKQUOTE')">&ldquo; Citação</button>
+            <span class="toolbar-divider"></span>
+
             <button type="button" onclick="inserirLink()">Link</button>
+            <button type="button" id="btnInserirImagem" onclick="abrirSeletorImagem()" title="Enviar imagem (JPG, PNG ou WebP — máx. 5 MB) para /uploads">
+              🖼️ Imagem
+            </button>
+            <input type="file" id="inputImagemCorpo" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="enviarImagemCorpo(this)">
           </div>
+
           <div id="editorConteudoVisual" class="rich-editor" contenteditable="true"></div>
           <textarea id="artigo_conteudo" name="conteudo" style="display:none;"></textarea>
         </div>
@@ -238,18 +283,127 @@ include 'assets/php/topo.php';
 </main>
 
 <script>
-function formatarTexto(cmd) { document.execCommand(cmd, false, null); document.getElementById('editorConteudoVisual').focus(); }
-function formatarBloco(tag) { document.execCommand('formatBlock', false, tag); document.getElementById('editorConteudoVisual').focus(); }
+const editorVisual = document.getElementById('editorConteudoVisual');
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const FORMATOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
+let selecaoSalva = null;
+
+function validarImagem(arquivo) {
+  if (!FORMATOS_PERMITIDOS.includes(arquivo.type)) {
+    alert('Formato inválido. Use JPG, PNG ou WebP.');
+    return false;
+  }
+  if (arquivo.size > MAX_UPLOAD_BYTES) {
+    alert('A imagem deve ter no máximo 5 MB.');
+    return false;
+  }
+  return true;
+}
+
+function salvarSelecao() {
+  const sel = window.getSelection();
+  if (sel.getRangeAt && sel.rangeCount) {
+    selecaoSalva = sel.getRangeAt(0);
+  }
+}
+
+function restaurarSelecao() {
+  editorVisual.focus();
+  if (selecaoSalva) {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(selecaoSalva);
+  }
+}
+
+function formatarTexto(cmd) {
+  editorVisual.focus();
+  document.execCommand(cmd, false, null);
+}
+
+function formatarBloco(tag) {
+  editorVisual.focus();
+  document.execCommand('formatBlock', false, tag);
+}
+
 function inserirLink() {
   const url = prompt('Digite o endereço do link:', 'https://');
-  if (url) document.execCommand('createLink', false, url);
-}
-function previewCapaArtigo(input) {
-  if (input.files && input.files[0]) {
-    const reader = new FileReader();
-    reader.onload = e => document.getElementById('prev_capa_artigo').src = e.target.result;
-    reader.readAsDataURL(input.files[0]);
+  if (url) {
+    editorVisual.focus();
+    document.execCommand('createLink', false, url);
   }
+}
+
+function abrirSeletorImagem() {
+  salvarSelecao();
+  document.getElementById('inputImagemCorpo').click();
+}
+
+async function enviarImagemCorpo(input) {
+  if (!input.files || !input.files[0]) return;
+  const arquivo = input.files[0];
+
+  if (!validarImagem(arquivo)) {
+    input.value = '';
+    return;
+  }
+
+  const alt = prompt('Descrição da imagem (opcional, para acessibilidade):', '') || '';
+  const btnImg = document.getElementById('btnInserirImagem');
+  const textoOriginal = btnImg.innerHTML;
+
+  btnImg.disabled = true;
+  btnImg.textContent = 'Enviando...';
+
+  const formData = new FormData();
+  formData.append('acao', 'upload_imagem');
+  formData.append('imagem_corpo', arquivo);
+
+  try {
+    const resp = await fetch('assets/php/salvar_artigo.php', {
+      method: 'POST',
+      body: formData
+    });
+    const textoBruto = await resp.text();
+    let json;
+    try {
+      json = JSON.parse(textoBruto);
+    } catch {
+      throw new Error(`HTTP ${resp.status} — ${textoBruto.substring(0, 180)}`);
+    }
+
+    if (!json.sucesso) {
+      throw new Error(json.mensagem || 'Erro ao enviar imagem.');
+    }
+
+    restaurarSelecao();
+    const altSeguro = alt.replace(/"/g, '&quot;');
+    const imgHtml = `<img src="${json.url}" alt="${altSeguro}" style="max-width:100%; height:auto; border-radius:10px; margin:12px 0; display:block;"><p><br></p>`;
+    document.execCommand('insertHTML', false, imgHtml);
+  } catch (err) {
+    alert('Falha ao enviar imagem: ' + err.message);
+  } finally {
+    btnImg.disabled = false;
+    btnImg.innerHTML = textoOriginal;
+    input.value = '';
+  }
+}
+
+function previewCapaArtigo(input) {
+  if (!input.files || !input.files[0]) return;
+  const arquivo = input.files[0];
+
+  if (!validarImagem(arquivo)) {
+    input.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('prev_capa_artigo').src = e.target.result;
+    document.getElementById('texto_capa_atual').textContent = arquivo.name + ' (será salva em uploads/ ao salvar)';
+  };
+  reader.readAsDataURL(arquivo);
 }
 
 function carregarArtigoParaEdicao(art) {
@@ -265,7 +419,7 @@ function carregarArtigoParaEdicao(art) {
   document.getElementById('capa_alt').value = art.capa_alt || '';
   document.getElementById('prev_capa_artigo').src = art.capa || 'assets/img/sobre-apbem.jpg';
   document.getElementById('texto_capa_atual').textContent = art.capa || 'assets/img/sobre-apbem.jpg';
-  document.getElementById('editorConteudoVisual').innerHTML = art.conteudo || '';
+  editorVisual.innerHTML = art.conteudo || '';
   document.getElementById('btnSalvarArtigo').textContent = 'Atualizar Artigo';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -277,7 +431,7 @@ function limparFormularioArtigo() {
   document.getElementById('capa_atual').value = 'assets/img/sobre-apbem.jpg';
   document.getElementById('prev_capa_artigo').src = 'assets/img/sobre-apbem.jpg';
   document.getElementById('texto_capa_atual').textContent = 'assets/img/sobre-apbem.jpg';
-  document.getElementById('editorConteudoVisual').innerHTML = '';
+  editorVisual.innerHTML = '';
   document.getElementById('btnSalvarArtigo').textContent = 'Salvar Artigo';
   document.getElementById('statusEditorArtigo').style.display = 'none';
 }
@@ -285,16 +439,17 @@ function limparFormularioArtigo() {
 document.getElementById('formEditorArtigo').addEventListener('submit', async function(e) {
   e.preventDefault();
   const status = document.getElementById('statusEditorArtigo');
-  const textoPuro = document.getElementById('editorConteudoVisual').textContent.trim();
+  const textoPuro = editorVisual.textContent.trim();
+  const temImagem = editorVisual.querySelector('img') !== null;
 
-  if (!textoPuro) {
+  if (!textoPuro && !temImagem) {
     status.style.display = 'block';
     status.style.color = '#DC2626';
     status.textContent = 'Escreva o conteúdo do artigo antes de salvar.';
     return;
   }
 
-  document.getElementById('artigo_conteudo').value = document.getElementById('editorConteudoVisual').innerHTML.trim();
+  document.getElementById('artigo_conteudo').value = editorVisual.innerHTML.trim();
 
   const btn = document.getElementById('btnSalvarArtigo');
   const formData = new FormData(this);
@@ -353,3 +508,4 @@ async function excluirArtigo(id, titulo) {
 include 'assets/php/modal.php';
 include 'assets/php/footer.php';
 ?>
+
